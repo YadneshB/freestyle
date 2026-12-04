@@ -10,14 +10,15 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                checkout([$class: 'GitSCM', branches: [[name: 'main']], extensions: [], 
-                userRemoteConfigs: [[url: 'https://github.com/manishsaini3012/Jenkins-Assignment.git']]])
+                checkout([$class: 'GitSCM', branches: [[name: 'b1']], extensions: [], 
+                userRemoteConfigs: [[url: 'https://github.com/YadneshB/freestyle.git']]])
+                 echo 'Build stage started - Version 2'
             }
         }
 
         stage('Build') {
             steps {
-                git branch: 'main', url: 'https://github.com/manishsaini3012/Jenkins-Assignment.git'
+                echo 'Build stage started - Version 2'
                 bat 'python hello.py'
             }
         }
