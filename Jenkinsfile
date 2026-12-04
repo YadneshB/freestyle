@@ -19,7 +19,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Build stage started - Version 2'
-                bat 'python hello.py'
+                bat 'python app.py'
             }
         }
 
